@@ -92,7 +92,7 @@ config="${mod_id}.mixins.json"
     modId="player_animation_library"
     type="required"
     reason="Required to render the airdrop crate-opening player animation."
-    versionRange="[${player_animation_library_version}]"
+    versionRange="[${player_animation_library_version},)"
     ordering="AFTER"
     side="CLIENT"
 

@@ -26,6 +26,12 @@ public abstract class FallingBlockEntityMixin extends Entity {
         super(pEntityType, pLevel);
     }
 
+    @Override
+    public boolean canCollideWith(Entity other) {
+        // Airdrop crates should only land on terrain, even when an entity has a solid collision box.
+        return !this.blockState.is(ModBlocks.AIRDROP_SUPPLY.get()) && super.canCollideWith(other);
+    }
+
     @Redirect(method = "tick", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/state/BlockState;canBeReplaced(Lnet/minecraft/world/item/context/BlockPlaceContext;)Z"))
     private boolean injected(BlockState instance, BlockPlaceContext blockPlaceContext) {
         if(blockState.is(ModBlocks.AIRDROP_SUPPLY.get())) return true;
